@@ -475,6 +475,9 @@ func (tr *ANSIRenderer) NewElement(node ast.Node, source []byte) Element {
 
 	// Unknown case
 	default:
+		if f, ok := ctx.options.ElementFactories[node.Kind()]; ok && f.Build != nil {
+			return f.Build(node, source, tr)
+		}
 		fmt.Println("Warning: unhandled element", node.Kind().String())
 		return Element{}
 	}

@@ -8,10 +8,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 
 	"github.com/yuin/goldmark"
 	emoji "github.com/yuin/goldmark-emoji"
+	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/renderer"
@@ -216,6 +218,22 @@ func WithEmoji() TermRendererOption {
 func WithChromaFormatter(formatter string) TermRendererOption {
 	return func(tr *TermRenderer) error {
 		tr.ansiOptions.ChromaFormatter = formatter
+		return nil
+	}
+}
+
+// WithCustomRenderer registers a goldmark extension and a set of factories
+// that render the AST node kinds the extension produces. The extension
+// contributes the parser side; the factories contribute the renderer side.
+// Glamour dispatches to a factory whenever it walks a node of a registered
+// kind.
+func WithCustomRenderer(ext goldmark.Extender, factories map[ast.NodeKind]ansi.ElementFactory) TermRendererOption {
+	return func(tr *TermRenderer) error {
+		ext.Extend(tr.md)
+		if tr.ansiOptions.ElementFactories == nil {
+			tr.ansiOptions.ElementFactories = map[ast.NodeKind]ansi.ElementFactory{}
+		}
+		maps.Copy(tr.ansiOptions.ElementFactories, factories)
 		return nil
 	}
 }

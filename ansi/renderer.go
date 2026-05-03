@@ -22,6 +22,10 @@ type Options struct {
 	PreserveNewLines bool
 	Styles           StyleConfig
 	ChromaFormatter  string
+
+	// ElementFactories registers renderers for custom AST node kinds added
+	// by goldmark extensions. See WithCustomRenderer in the parent package.
+	ElementFactories map[ast.NodeKind]ElementFactory
 }
 
 // ANSIRenderer renders markdown content as ANSI escaped sequences.
@@ -86,6 +90,11 @@ func (r *ANSIRenderer) RegisterFuncs(reg renderer.NodeRendererFuncRegisterer) {
 
 	// emoji
 	reg.Register(east.KindEmoji, r.renderNode)
+
+	// custom kinds registered via WithCustomRenderer
+	for kind := range r.context.options.ElementFactories {
+		reg.Register(kind, r.renderNode)
+	}
 }
 
 func (r *ANSIRenderer) renderNode(w util.BufWriter, source []byte, node ast.Node, entering bool) (ast.WalkStatus, error) {
@@ -93,7 +102,7 @@ func (r *ANSIRenderer) renderNode(w util.BufWriter, source []byte, node ast.Node
 	bs := r.context.blockStack
 
 	// children get rendered by their parent
-	if isChild(node) {
+	if r.isChild(node) {
 		return ast.WalkContinue, nil
 	}
 
@@ -136,11 +145,15 @@ func (r *ANSIRenderer) renderNode(w util.BufWriter, source []byte, node ast.Node
 	return ast.WalkContinue, nil
 }
 
-func isChild(node ast.Node) bool {
+func (r *ANSIRenderer) isChild(node ast.Node) bool {
+	factories := r.context.options.ElementFactories
 	for n := node.Parent(); n != nil; n = n.Parent() {
 		// These types are already rendered by their parent
 		switch n.Kind() {
 		case ast.KindCodeSpan, ast.KindAutoLink, ast.KindLink, ast.KindImage, ast.KindEmphasis, astext.KindStrikethrough, astext.KindTableCell:
+			return true
+		}
+		if f, ok := factories[n.Kind()]; ok && f.OwnsChildren {
 			return true
 		}
 	}
