@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"charm.land/glamour/v2"
+	"github.com/seflue/glamour/v2"
 )
 
 func main() {

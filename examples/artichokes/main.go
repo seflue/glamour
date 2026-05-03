@@ -10,7 +10,7 @@ import (
 	"log"
 	"os"
 
-	"charm.land/glamour/v2"
+	"github.com/seflue/glamour/v2"
 	"github.com/charmbracelet/colorprofile"
 )
 

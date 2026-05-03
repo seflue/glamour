@@ -13,8 +13,8 @@ import (
 	"github.com/yuin/goldmark/text"
 	"github.com/yuin/goldmark/util"
 
-	"charm.land/glamour/v2"
-	"charm.land/glamour/v2/ansi"
+	"github.com/seflue/glamour/v2"
+	"github.com/seflue/glamour/v2/ansi"
 )
 
 var kindColorSpan = ast.NewNodeKind("ColorSpan")

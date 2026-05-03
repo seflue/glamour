@@ -1,4 +1,4 @@
-module charm.land/glamour/v2
+module github.com/seflue/glamour/v2
 
 go 1.25.8
 

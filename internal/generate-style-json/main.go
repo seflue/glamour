@@ -6,8 +6,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"charm.land/glamour/v2/ansi"
-	styles "charm.land/glamour/v2/styles"
+	"github.com/seflue/glamour/v2/ansi"
+	styles "github.com/seflue/glamour/v2/styles"
 )
 
 func writeStyleJSON(filename string, styleConfig *ansi.StyleConfig) error {

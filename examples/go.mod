@@ -3,7 +3,7 @@ module examples
 go 1.25.8
 
 require (
-	charm.land/glamour/v2 v2.0.0-00010101000000-000000000000
+	github.com/seflue/glamour/v2 v2.0.0-00010101000000-000000000000
 	github.com/charmbracelet/colorprofile v0.4.2
 	github.com/yuin/goldmark v1.7.8
 )
@@ -35,4 +35,4 @@ require (
 	golang.org/x/text v0.24.0 // indirect
 )
 
-replace charm.land/glamour/v2 => ../
+replace github.com/seflue/glamour/v2 => ../

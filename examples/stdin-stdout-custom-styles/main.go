@@ -14,7 +14,7 @@ import (
 	"io"
 	"os"
 
-	"charm.land/glamour/v2"
+	"github.com/seflue/glamour/v2"
 )
 
 const defaultWidth = 80

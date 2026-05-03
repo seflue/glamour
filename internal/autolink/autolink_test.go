@@ -3,7 +3,7 @@ package autolink_test
 import (
 	"testing"
 
-	"charm.land/glamour/v2/internal/autolink"
+	"github.com/seflue/glamour/v2/internal/autolink"
 )
 
 func TestDetect(t *testing.T) {
